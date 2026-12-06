@@ -6,3 +6,4 @@ url: "https://www.cristianalvear.com"
 baseurl: ""
 plugins:
   - jekyll-redirect-from
+  - jekyll-sitemap
