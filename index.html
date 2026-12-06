@@ -5,13 +5,13 @@ permalink: /
 redirect_from:
   - /p/home.html
 ---
-<div><b>Cristián Alvear: sin título #30 &amp; singularidad #1</b></div>
-<div>Insub, Suiza &#183; marzo de 2026</div>
-<div><br></div>
-<iframe style="border: 0; width: 400px; max-width: 100%; height: 208px;" src="https://bandcamp.com/EmbeddedPlayer/album=3952320644/size=large/bgcol=ffffff/linkcol=333333/artwork=small/transparent=true/" seamless><a href="https://insub.bandcamp.com/album/sin-ti-tulo-30-singularidad-1-carrasco-astaburuaga">Sin título #30 - Singularidad #1 (Carrasco - Astaburuaga) by CRISTÌAN ALVEAR</a></iframe>
-<div><br></div>
-<div><i>&#171;Alvear is a guitarist who brings a necessary attitude somewhere between patience and bloody-mindedness to pull off pieces composed out of the slenderest means with an absolute rigor and austerity.&#187;</i></div>
-<div style="text-align: right;">Ben Harper &#8212; <a href="https://www.cookylamoo.com/boringlikeadrill/" target="_blank">Boring Like A Drill</a> (Reino Unido)</div>
-<div><br></div>
-<div><i>&#171;La fascination opérée par Cristián Alvear dérive de sa singularité comme de sa fidélité à un modèle esthétique établi. C’est ce paradoxe même qui nous le rend indispensable, tant il est rare d’identifier une personnalité dans un cadre ainsi déterminé.&#187;</i></div>
-<div style="text-align: right;">Joël Pagier &#8212; <a href="https://www.revue-et-corrigee.net/2026/09/21/rc-149-septembre-2026/" target="_blank">Revue &amp; Corrigée</a> n.º 149 (Francia)</div>
+{% comment %}
+La portada muestra las fechas del año en curso y la bio en español. No tiene texto
+propio: toma el contenido de las páginas /2026/ y /bio/, así que una fecha nueva se
+agrega sólo en 2026.html. Al abrir 2027, cambiar aquí "/2026/" por "/2027/".
+{% endcomment %}
+{% assign fechas = site.pages | where: "permalink", "/2026/" | first %}
+{% assign bio = site.pages | where: "permalink", "/bio/" | first %}
+{{ fechas.content }}
+<div><br /></div>
+{{ bio.content }}
