@@ -220,6 +220,19 @@ button:focus-visible {
   text-decoration: none;
 }
 
+/* el de bio va en una sola línea: cabe en el hueco entre el menú y el
+   contenido, así que al abrirse no tapa el texto de la página */
+.nav .submenu-bio {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+  padding: 0;
+}
+
+.nav .submenu-bio a {
+  padding: 0.1rem 0.6rem;
+}
+
 .submenu-years {
   min-width: 6rem;
 }
