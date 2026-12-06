@@ -1,0 +1,495 @@
+:root {
+  --ground:      #ffffff;
+  --ground-soft: #f4f4f4;
+  --ink:         #141414;
+  --ink-soft:    #6f6f6f;
+  --rule:        #e4e4e4;
+  --accent:      #000000;
+
+  /* escala descendente para la agenda: año → fecha → programa → sede */
+  --gris-1:      #141414;
+  --gris-2:      #454545;
+  --gris-3:      #616161;
+  --gris-4:      #767676;
+
+  --shell: 880px;
+  --prose: 63ch;
+
+  --fs-body:  0.9375rem;
+  --fs-menu:  1.0625rem;
+  --fs-nombre: 1.875rem;
+
+  --sans: "Avenir Next", Avenir, "Segoe UI", ui-sans-serif, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #0f0f0f;
+    --ground-soft: #191919;
+    --ink:         #e9e9e9;
+    --ink-soft:    #8f8f8f;
+    --rule:        #282828;
+    --accent:      #ffffff;
+    --gris-1:      #ededed;
+    --gris-2:      #c4c4c4;
+    --gris-3:      #a0a0a0;
+    --gris-4:      #8a8a8a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:    #0f0f0f;
+  --ground-soft: #191919;
+  --ink:     #e9e9e9;
+  --ink-soft:  #8f8f8f;
+  --rule:    #282828;
+  --accent:    #ffffff;
+  --gris-1:  #ededed;
+  --gris-2:  #c4c4c4;
+  --gris-3:  #a0a0a0;
+  --gris-4:  #8a8a8a;
+}
+
+
+* { box-sizing: border-box; }
+
+/* button e input no heredan la tipografía por defecto */
+button { font: inherit; letter-spacing: inherit; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- estructura ---------- */
+
+.shell {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- cabecera ---------- */
+
+.masthead {
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.wordmark {
+  color: var(--ink);
+  display: inline-block;
+  font-size: var(--fs-nombre);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.wordmark:hover { text-decoration: none; }
+
+/* ---------- navegación ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ground);
+}
+
+.nav-inner {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.15rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item { position: relative; }
+
+.nav-link {
+  background: none;
+  border: 0;
+  color: var(--gris-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  letter-spacing: 0.01em;
+  padding: 0.95rem 0.7rem;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover { color: var(--ink); text-decoration: none; }
+.nav-link[aria-current="true"] { color: var(--ink); }
+
+.nav-link[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* submenú de escritorio */
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 8rem;
+  text-align: center;
+  background: var(--ground);
+  isolation: isolate;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+
+/* franja de fondo a todo el ancho: cubre el contenido de abajo
+   sin dibujar una caja ni cortar el texto a media palabra */
+.submenu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: -100vw;
+  background: var(--ground);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nav-item.open .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* con ratón se abre solo al pasar por encima: sin triángulo, se descubre igual */
+@media (hover: hover) {
+  .nav-item:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+.submenu a {
+  color: var(--gris-2);
+  display: block;
+  padding: 0.35rem 0.9rem;
+}
+
+.submenu a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.submenu-years {
+  min-width: 6rem;
+}
+
+.submenu-years a {
+  font-variant-numeric: tabular-nums;
+  padding: 0.35rem 0.9rem;
+}
+
+/* ---------- páginas ---------- */
+
+main.shell {
+  padding-top: 5.5rem;
+  padding-bottom: 5rem;
+}
+
+.prose { max-width: var(--prose); }
+.prose p { margin: 0 0 1.35em; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* los títulos van al mismo cuerpo que el texto: solo cambian de color */
+h2 {
+  color: var(--ink-soft);
+  font-weight: 400;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+
+.section + .section { margin-top: 3.5rem; }
+
+.year {
+  font-variant-numeric: tabular-nums;
+  align-items: baseline;
+  color: var(--gris-1);
+  font-weight: 500;
+  display: flex;
+  gap: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+/* ---------- calendario ---------- */
+
+.agenda {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+/* el bloque va corrido: sin saltos entre fecha, programa y sede */
+.event {
+  line-height: 1.5;
+}
+
+.event .head {
+  color: var(--gris-2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  margin: 0;
+}
+
+.event .detail {
+  color: var(--gris-3);
+  margin: 0;
+}
+
+.event .venue {
+  color: var(--gris-4);
+  margin: 0;
+}
+
+/* ---------- discografía ---------- */
+
+.records { display: grid; gap: 0.9rem; margin: 0; }
+
+.record {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 1.5rem;
+  align-items: baseline;
+}
+
+.record .yr {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.record .title { margin: 0; }
+
+.record .label {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---------- textos ---------- */
+
+.papers { display: grid; gap: 1.7rem; margin: 0; }
+
+.paper { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0 1.5rem; }
+
+.paper .yr {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.3em;
+}
+
+.paper .title {
+  line-height: 1.45;
+  margin: 0 0 0.3rem;
+  max-width: 54ch;
+}
+
+.paper .source {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ---------- pie ---------- */
+
+.foot {
+  color: var(--ink-soft);
+  padding: 6rem 0 3.5rem;
+  text-align: center;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0 0 2.75rem;
+  padding: 0;
+}
+
+.social a {
+  align-items: center;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: center;
+  padding: 0.45rem;
+  transition: color 0.15s ease;
+}
+
+.social a:hover { color: var(--accent); text-decoration: none; }
+
+.social svg {
+  display: block;
+  height: 20px;
+  width: 20px;
+}
+
+.social .stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social .fill { fill: currentColor; }
+
+
+.foot p { margin: 0; }
+
+/* ============================================================
+   Móvil
+   ============================================================ */
+
+@media (max-width: 720px) {
+  :root { --fs-body: 0.875rem; --fs-menu: 1rem; }
+
+  .shell { padding: 0 1.1rem; }
+
+  .masthead {
+    padding-top: 2.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .wordmark { font-size: 1.75rem; }
+
+  .nav-inner { padding: 0 0.6rem; }
+
+  .nav-link { padding: 0.7rem 0.55rem; }
+
+  .nav-link[aria-current="true"]::after {
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.35rem;
+  }
+
+  /* el desplegable se alinea con su ítem en cualquier ancho */
+  .submenu { min-width: 7rem; }
+  .submenu-years { min-width: 5.5rem; }
+
+  main.shell {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .record, .paper { grid-template-columns: 1fr; gap: 0.35rem; }
+  .paper .yr { padding-top: 0; }
+  .record { gap: 0.15rem; }
+
+  .foot { padding: 4rem 0 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+/* ---- el contenido: la misma columna que el resto ----
+   La columna la define .post-body, igual que .shell en el resto. */
+.post-body {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: var(--shell);
+  padding: 2rem 1.25rem 0;
+  width: 100%;
+}
+
+/* ---- la escala de grises, sobre el marcado que ya usas ----
+   Los !important defienden el diseño de los estilos incrustados que
+   el editor de Blogger pega cuando el texto viene de otra aplicación
+   (color: black, font-family: Times, etc.). */
+
+.post-body iframe { border: 0; max-width: 100%; }
+
+/* el editor incrusta fondos al pegar */
+.post-body div, .post-body p, .post-body span {
+  background: none !important;
+}
+
+/* la alineación no se fuerza: así la justificación de las bios sobrevive.
+   A cambio, hay que pegar siempre en la vista HTML: si se pega en la de
+   redacción, el editor puede colar un text-align: center y ahora sí manda. */
+.post-body { text-align: left; }
+
+/* Un solo tamaño en todo el contenido, pase lo que pase.
+   El editor de Blogger inserta tamaños propios al dar formato;
+   esto los anula sin tener que corregir página por página. */
+.post-body, .post-body *:not(iframe) {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-body) !important;
+  line-height: 1.2 !important;
+}
+
+/* El hueco entre párrafos vale exactamente una línea, para que el
+   ritmo vertical sea uno solo y no haya distancias intermedias. */
+.post-body p { margin: 0 0 1.2em !important; }
+.post-body p:last-child { margin-bottom: 0 !important; }
+.post-body div { margin: 0 !important; }
+
+.post-body { color: var(--gris-3) !important; }
+.post-body b, .post-body strong { color: var(--gris-1) !important; font-weight: 500 !important; }
+.post-body a { color: var(--gris-3) !important; }
+.post-body a:hover { color: var(--gris-1) !important; }
+
+/* El menú y el pie van en minúsculas; el contenido lleva mayúsculas
+   y cifras. A igual tamaño nominal, las minúsculas se ven más chicas
+   —altura de x contra altura de caja—, así que se compensa un punto.
+   Es corrección óptica: el objetivo es que se vean iguales, no que
+   midan igual. Para igualarlos por número, poner var(--fs-body). */
+.nav, .nav *, .nav-link, .submenu a, .foot, .foot * {
+  font-family: var(--sans);
+  font-size: var(--fs-menu);
+  line-height: 1.5;
+}
+
+/* el hueco entre el contenido y el pie */
+.foot { padding-top: 4rem; }

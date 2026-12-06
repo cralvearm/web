@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'es' }}">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0QQW550ERV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-0QQW550ERV');
+  </script>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>{{ page.title }}</title>
+  <meta content="Cristián Alvear is a Chilean guitarist and researcher specializing in the performance and recording of experimental and contemporary music." name="description">
+  <meta content="Cristián Alvear is a Chilean musician and researcher specializing in the performance and study of contemporary and experimental music." property="og:description">
+  <meta content="Cristián Alvear" property="og:site_name">
+  <meta content="website" property="og:type">
+  <meta content="{{ page.url | absolute_url }}" property="og:url">
+  <meta content="{{ page.title }}" property="og:title">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Cristián Alvear",
+     "url":"https://www.cristianalvear.com/","jobTitle":"Guitarrista e investigador",
+     "sameAs":["https://cristianalvearmontecino.bandcamp.com","https://www.youtube.com/@cralvear",
+     "https://www.instagram.com/cralvearm/","https://www.facebook.com/cristianalvearm/",
+     "https://orcid.org/0009-0008-0065-7172"]}
+  </script>
+  <link href="{{ '/assets/favicon.svg' | relative_url }}" rel="icon" type="image/svg+xml">
+  <link href="{{ '/assets/favicon-32.png' | relative_url }}" rel="icon" sizes="32x32" type="image/png">
+  <link href="{{ '/assets/estilos.css' | relative_url }}" rel="stylesheet">
+</head>
+
+<body>
+  <header class="shell masthead">
+    <a class="wordmark" href="{{ '/' | relative_url }}">Cristián Alvear</a>
+  </header>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/' | relative_url }}">inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/2026/' | relative_url }}">conciertos &amp; actividades</a>
+        </li>
+        <li class="nav-item" data-dropdown="true">
+          <button aria-expanded="false" class="nav-link" type="button">bio</button>
+          <ul class="submenu submenu-bio">
+            <li><a href="{{ '/bio/' | relative_url }}">español</a></li>
+            <li><a href="{{ '/bio/en/' | relative_url }}">english</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/discografia/' | relative_url }}">discografía</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/escritos/' | relative_url }}">escritos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/apps/' | relative_url }}">apps</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/archivo/' | relative_url }}">archivo</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="post-body">
+{{ content }}
+  </main>
+
+  <footer class="foot shell">
+    <ul class="social">
+      <li><a aria-label="Bandcamp" href="https://cristianalvearmontecino.bandcamp.com" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="fill" d="M2.5 17.6 9.4 6.4h12.1l-6.9 11.2z"/></svg></a></li>
+      <li><a aria-label="YouTube" href="https://www.youtube.com/@cralvear" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect class="stroke" height="13.6" rx="4" width="20.4" x="1.8" y="5.2"/><path class="fill" d="M10.2 8.9v6.2l5.3-3.1z"/></svg></a></li>
+      <li><a aria-label="Instagram" href="https://www.instagram.com/cralvearm/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect class="stroke" height="18.8" rx="5.4" width="18.8" x="2.6" y="2.6"/><circle class="stroke" cx="12" cy="12" r="4.4"/><circle class="fill" cx="17.4" cy="6.6" r="1.25"/></svg></a></li>
+      <li><a aria-label="Facebook" href="https://www.facebook.com/cristianalvearm/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><circle class="stroke" cx="12" cy="12" r="9.4"/><path class="fill" d="M13.15 18.6v-5.85h1.97l.3-2.29h-2.27V9c0-.66.18-1.11 1.13-1.11h1.21V5.84c-.21-.03-.93-.09-1.77-.09-1.75 0-2.95 1.07-2.95 3.03v1.68H8.8v2.29h1.97v5.85z"/></svg></a></li>
+      <li><a aria-label="ORCID" href="https://orcid.org/0009-0008-0065-7172" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><circle class="fill" cx="12" cy="12" r="9.4"/><rect fill="var(--ground)" height="7" width="1.5" x="7.6" y="9.4"/><circle cx="8.35" cy="7.5" fill="var(--ground)" r="1"/><path d="M11.2 9.4h3.3a3.5 3.5 0 0 1 0 7h-3.3z" fill="none" stroke="var(--ground)" stroke-width="1.5"/></svg></a></li>
+      <li><a aria-label="Escribir a contacto@cristianalvear.com" href="mailto:contacto@cristianalvear.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect class="stroke" height="14.2" rx="2.6" width="19.2" x="2.4" y="4.9"/><path class="stroke" d="M3.4 6.6 12 12.7l8.6-6.1"/></svg></a></li>
+    </ul>
+    <p>Santiago de Chile</p>
+  </footer>
+
+  <script>
+  (function () {
+    var nav = document.getElementById('nav');
+    var dropdowns = Array.prototype.slice.call(document.querySelectorAll('[data-dropdown]'));
+
+    /* submenús */
+    dropdowns.forEach(function (item) {
+      var btn = item.querySelector('.nav-link');
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var wasOpen = item.classList.contains('open');
+        closeAll();
+        if (!wasOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    function closeAll() {
+      dropdowns.forEach(function (item) {
+        item.classList.remove('open');
+        item.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('click', closeAll);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAll();
+      }
+    });
+
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+title: Cristián Alvear
+description: >-
+  Cristián Alvear is a Chilean guitarist and researcher specializing
+  in the performance and recording of experimental and contemporary music.
+url: "https://cralvearm.github.io"
+baseurl: "/web"
+plugins:
+  - jekyll-redirect-from
