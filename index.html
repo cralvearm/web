@@ -6,12 +6,9 @@ redirect_from:
   - /p/home.html
 ---
 {% comment %}
-La portada muestra las fechas del año en curso y la bio en español. No tiene texto
-propio: toma el contenido de las páginas /2026/ y /bio/, así que una fecha nueva se
-agrega sólo en 2026.html. Al abrir 2027, cambiar aquí "/2026/" por "/2027/".
+La portada muestra la bio en español. No tiene texto propio: toma el contenido de /bio/,
+así que un cambio en la bio se hace sólo en bio.html. Las fechas están en
+«conciertos & actividades».
 {% endcomment %}
-{% assign fechas = site.pages | where: "permalink", "/2026/" | first %}
 {% assign bio = site.pages | where: "permalink", "/bio/" | first %}
-{{ fechas.content }}
-<div><br /></div>
 {{ bio.content }}
