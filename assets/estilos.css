@@ -231,6 +231,7 @@ button:focus-visible {
 
 .nav .submenu-bio a {
   padding: 0.1rem 0.6rem;
+  font-size: var(--fs-body);
 }
 
 .submenu-years {
