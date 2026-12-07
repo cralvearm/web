@@ -14,15 +14,16 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>{{ page.title }}</title>
-  <meta content="Cristián Alvear is a Chilean guitarist and researcher specializing in the performance and recording of experimental and contemporary music." name="description">
-  <meta content="Cristián Alvear is a Chilean musician and researcher specializing in the performance and study of contemporary and experimental music." property="og:description">
+  {% if page.lang == 'en' %}{% assign descripcion = "Cristián Alvear is a guitarist specializing in contemporary and experimental music." %}{% else %}{% assign descripcion = "Cristián Alvear es guitarrista especializado en música contemporánea y experimental." %}{% endif %}
+  <meta content="{{ descripcion }}" name="description">
+  <meta content="{{ descripcion }}" property="og:description">
   <meta content="Cristián Alvear" property="og:site_name">
   <meta content="website" property="og:type">
   <meta content="{{ page.url | absolute_url }}" property="og:url">
   <meta content="{{ page.title }}" property="og:title">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Cristián Alvear",
-     "url":"https://www.cristianalvear.com/","jobTitle":"Guitarrista e investigador",
+     "url":"https://www.cristianalvear.com/","jobTitle":"Guitarrista",
      "sameAs":["https://cristianalvearmontecino.bandcamp.com","https://www.youtube.com/@cralvear",
      "https://www.instagram.com/cralvearm/","https://www.facebook.com/cristianalvearm/",
      "https://orcid.org/0009-0008-0065-7172"]}
