@@ -21,6 +21,11 @@
   <meta content="website" property="og:type">
   <meta content="{{ page.url | absolute_url }}" property="og:url">
   <link href="{{ page.url | absolute_url }}" rel="canonical">
+  <meta content="{{ '/assets/compartir.jpg' | absolute_url }}" property="og:image">
+  <meta content="1200" property="og:image:width">
+  <meta content="630" property="og:image:height">
+  <meta content="Cristián Alvear con guitarra eléctrica" property="og:image:alt">
+  <meta content="summary_large_image" name="twitter:card">
   <meta content="{% if page.lang == 'en' %}en_US{% else %}es_CL{% endif %}" property="og:locale">
   {% if page.url == '/bio/' or page.url == '/bio/en/' %}
   <link href="{{ '/bio/' | absolute_url }}" hreflang="es" rel="alternate">
@@ -29,7 +34,7 @@
   <meta content="{{ page.title }}" property="og:title">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Cristián Alvear",
-     "url":"https://www.cristianalvear.com/","jobTitle":"Guitarrista",
+     "url":"https://www.cristianalvear.com/","image":"https://www.cristianalvear.com/assets/compartir.jpg","jobTitle":"Guitarrista",
      "sameAs":["https://cristianalvearmontecino.bandcamp.com","https://www.youtube.com/@cralvear",
      "https://www.instagram.com/cralvearm/","https://www.facebook.com/cristianalvearm/",
      "https://orcid.org/0009-0008-0065-7172"]}
