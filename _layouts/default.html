@@ -20,6 +20,12 @@
   <meta content="Cristián Alvear" property="og:site_name">
   <meta content="website" property="og:type">
   <meta content="{{ page.url | absolute_url }}" property="og:url">
+  <link href="{{ page.url | absolute_url }}" rel="canonical">
+  <meta content="{% if page.lang == 'en' %}en_US{% else %}es_CL{% endif %}" property="og:locale">
+  {% if page.url == '/bio/' or page.url == '/bio/en/' %}
+  <link href="{{ '/bio/' | absolute_url }}" hreflang="es" rel="alternate">
+  <link href="{{ '/bio/en/' | absolute_url }}" hreflang="en" rel="alternate">
+  {% endif %}
   <meta content="{{ page.title }}" property="og:title">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Cristián Alvear",
