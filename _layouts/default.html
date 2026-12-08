@@ -14,7 +14,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>{{ page.title }}</title>
-  {% if page.lang == 'en' %}{% assign descripcion = "Cristián Alvear is a guitarist specializing in contemporary and experimental music." %}{% else %}{% assign descripcion = "Cristián Alvear es guitarrista especializado en música contemporánea y experimental." %}{% endif %}
+  {% if page.lang == 'en' %}{% assign descripcion = "Cristián Alvear is a guitarist specializing in contemporary and experimental music." %}{% else %}{% assign descripcion = "Cristián Alvear es guitarrista especializado en música contemporánea y experimental." %}{% endif %}{% if page.description %}{% assign descripcion = page.description %}{% endif %}
   <meta content="{{ descripcion }}" name="description">
   <meta content="{{ descripcion }}" property="og:description">
   <meta content="Cristián Alvear" property="og:site_name">
