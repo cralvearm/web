@@ -45,36 +45,34 @@
 </head>
 
 <body>
-  <header class="banda">
-    <div class="shell masthead">
-      <a aria-label="Cristián Alvear" class="wordmark" href="{{ '/' | relative_url }}"><span><i>C</i>ristián</span> <span><i>A</i>lvear</span></a>
-
-      <nav class="nav" id="nav">
-        <div class="nav-inner">
-          <ul class="nav-list">
-            <li class="nav-item">
-              <a class="nav-link" href="{{ '/' | relative_url }}">inicio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ '/2027/' | relative_url }}">conciertos &amp; actividades</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ '/discografia/' | relative_url }}">discografía</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ '/escritos/' | relative_url }}">escritos</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ '/apps/' | relative_url }}">apps</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ '/archivo/' | relative_url }}">archivo</a>
-            </li>
-          </ul>
-        </div>
-      </nav>
-    </div>
+  <header class="shell masthead">
+    <a aria-label="Cristián Alvear" class="wordmark" href="{{ '/' | relative_url }}"><i>C</i>ristián <i>A</i>lvear</a>
   </header>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/' | relative_url }}">inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/2027/' | relative_url }}">conciertos &amp; actividades</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/discografia/' | relative_url }}">discografía</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/escritos/' | relative_url }}">escritos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/apps/' | relative_url }}">apps</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ '/archivo/' | relative_url }}">archivo</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
   <main class="post-body">
 {{ content }}
